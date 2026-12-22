@@ -1,0 +1,29 @@
+<!doctype html><html dir="rtl" lang="fa"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>تراست‌فارکس · نسخه‌ی موبایل</title>
+<meta name="claude:search" content="Persian mobile version of the TrustForex website: all 20 site pages (home, signals, results, cashback, brokers, calculators, referral, plans, GTCFX, help, blog, login, legal) shown side by side at real phone widths (360, 390, 430). Tabs switch pages; each phone frame scrolls like a real phone. A responsive website preview in the TrustForex blue glass style.">
+<style>
+body{margin:0;font-family:system-ui,sans-serif;background:#E9ECF2;color:#222430}
+header{position:sticky;top:0;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:14px 24px;background:#fff;box-shadow:0 1px 0 #DDE1EA}
+header b{font-size:16px;margin-left:12px}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tabs button{height:36px;padding:0 16px;border:0;border-radius:999px;background:#F1F3F8;font:600 14px system-ui;color:#4A5470;cursor:pointer}
+.tabs button.on{background:#2A63DE;color:#fff}
+header a{margin-right:auto;font-size:13px;color:#2A63DE;text-decoration:none}
+main{display:flex;justify-content:center;align-items:flex-start;gap:32px;padding:28px 24px 40px;overflow-x:auto}
+figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px}
+figcaption{font:600 13px system-ui;color:#6B7186}
+.ph{border-radius:44px;padding:12px;background:#1B1E27;box-shadow:0 30px 60px -30px rgba(20,35,80,.5)}
+iframe{display:block;border:0;border-radius:32px;background:#fff;height:calc(100vh - 190px);min-height:560px;max-height:900px}
+@media (max-width:600px){header{padding:8px 10px;gap:0;flex-wrap:nowrap;overflow-x:auto}header b,header a{display:none}.tabs{flex-wrap:nowrap}.tabs button{flex:none;height:34px;padding:0 14px}main{padding:0}.ph{padding:0;border-radius:0;background:none}figure:not(:first-child){display:none}figcaption{display:none}iframe{width:100vw!important;height:calc(100vh - 50px);border-radius:0}}
+</style></head><body>
+<header><b>نسخه‌ی موبایل · اندازه‌ی واقعی گوشی</b><div class="tabs">
+<button data-p="home.html" class="on">خانه</button><button data-p="signals.html">سیگنال طلا</button><button data-p="results.html">نتایج</button><button data-p="cashback.html">کش‌بک</button><button data-p="brokers.html">بروکرهای همکار</button><button data-p="cbcalc.html">ماشین‌حساب کش‌بک</button><button data-p="referral.html">دعوت دوستان</button><button data-p="plans.html">پلن‌ها</button><button data-p="lot.html">ماشین‌حساب حجم معامله</button><button data-p="gtcfx.html">GTCFX</button><button data-p="help.html">مرکز راهنما</button><button data-p="blog.html">بلاگ</button><button data-p="article.html">مقاله</button><button data-p="login.html">ورود</button><button data-p="signup.html">ثبت‌نام</button><button data-p="code.html">کد تأیید</button><button data-p="terms.html">شرایط استفاده</button><button data-p="risk.html">افشای ریسک</button><button data-p="privacy.html">حریم خصوصی</button><button data-p="cookies.html">کوکی‌ها</button></div>
+<a id="open" href="home.html" target="_blank">باز کردن تکی صفحه</a></header>
+<main>
+<figure><div class="ph"><iframe style="width:360px" src="home.html"></iframe></div><figcaption>360 · اندروید کوچک</figcaption></figure>
+<figure><div class="ph"><iframe style="width:390px" src="home.html"></iframe></div><figcaption>390 · آیفون 13 تا 16</figcaption></figure>
+<figure><div class="ph"><iframe style="width:430px" src="home.html"></iframe></div><figcaption>430 · آیفون پرو مکس</figcaption></figure>
+</main>
+<script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.onclick=function(){document.querySelectorAll('.tabs button').forEach(function(x){x.classList.toggle('on',x===b)});document.querySelectorAll('iframe').forEach(function(f){f.src=b.dataset.p});document.getElementById('open').href=b.dataset.p}});
+</script></body></html>
