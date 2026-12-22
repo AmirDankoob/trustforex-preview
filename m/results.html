@@ -20,7 +20,7 @@
 <div class="tgw" id="tgw"></div>
 <div class="plot" dir="ltr"><svg class="lch" id="lch"></svg></div>
 <div class="scr" id="scr"><i></i></div>
-<div class="rdo" id="rdo"><p class="hint">برای دیدن عددها روی نمودار بزنید؛ با کشیدن به چپ، دوره‌های قبل را ببینید.</p></div>
+<div class="rdo" id="rdo"><p class="hint">برای دیدن عددها روی نمودار بزنید یا انگشت را روی آن بکشید.</p></div>
 </div>
 <p class="note">به‌روزرسانی: 25 آذر 1405 · نتایج گذشته تضمینی برای نتایج آینده نیست. <a href="risk.html">افشای ریسک</a></p>
 </section>
@@ -262,7 +262,7 @@ function render(keep){
   readout();
 }
 function readout(){var p=geo.vis&&geo.vis[S.sel];
-  if(!p){rdo.innerHTML='<p class="hint">برای دیدن عددها روی نمودار بزنید؛ با کشیدن به چپ، دوره‌های قبل را ببینید.</p>';return}
+  if(!p){rdo.innerHTML='<p class="hint">برای دیدن عددها روی نمودار بزنید یا انگشت را روی آن بکشید.</p>';return}
   var unit=S.tab==='gold'?'سیگنال':'سطح';
   var vs=S.tab==='gold'?[0,1,2,3].filter(function(j){return S.on[j]}).map(function(j){return '<span class="v"><em>TP'+(j+1)+'</em><b style="color:'+COLS[j]+'">'+(p.v[j]==null?'—':bdi(p.v[j]+'%'))+'</b></span>'}).join(''):
     (S.on[0]?'<span class="v fa"><em>میانگین واکنش (پیپ)</em><b style="color:#1A8F40">'+bdi(p.v[0])+'</b></span>':'')+(S.on[1]?'<span class="v fa"><em>میانگین نفوذ (پیپ)</em><b style="color:#C98A06">'+bdi(p.v[1])+'</b></span>':'');
@@ -270,12 +270,13 @@ function readout(){var p=geo.vis&&geo.vis[S.sel];
 }
 /* touch and mouse: tap = read the nearest period, any drag on the chart = the same as dragging the blue bar (the chart keeps the finger; the page scrolls everywhere else) */
 var drag=null;
-plot.addEventListener('pointerdown',function(e){drag={x:e.clientX,y:e.clientY,s:S.start,moved:false}});
-plot.addEventListener('pointermove',function(e){if(!drag)return;var dx=e.clientX-drag.x;if(!drag.moved&&Math.abs(dx)<6)return;
-  if(!drag.moved){drag.moved=true;try{plot.setPointerCapture(e.pointerId)}catch(_){}}
-  /* the chart moves exactly like the blue bar under it: finger right = bar right (newer), at the bar's own speed */
-  var r=scr.getBoundingClientRect(),tw=$('i',scr).offsetWidth,rng=Math.max(1,r.width-tw),ns=Math.max(0,Math.min(S.n-S.win,Math.round(drag.s+dx/rng*(S.n-S.win))));if(ns!==S.start){S.start=ns;S.sel=-1;render(true)}});
-plot.addEventListener('pointerup',function(e){if(drag&&!drag.moved){var r=svg.getBoundingClientRect(),vx=e.clientX-r.left,best=-1,bd=1e9;for(var i=0;i<geo.n;i++){var dd=Math.abs(geo.X(i)-vx);if(dd<bd){bd=dd;best=i}}S.sel=S.sel===best?-1:best;render(true)}drag=null});
+/* finger/mouse on the chart = move the reading point by point inside the periods on screen (the page and the period window stay put);
+   earlier periods only through the blue bar under the chart */
+function nearest(cx){var r=svg.getBoundingClientRect(),vx=cx-r.left,best=-1,bd=1e9;for(var i=0;i<geo.n;i++){var dd=Math.abs(geo.X(i)-vx);if(dd<bd){bd=dd;best=i}}return best}
+plot.addEventListener('pointerdown',function(e){drag={x:e.clientX,moved:false,was:S.sel};try{plot.setPointerCapture(e.pointerId)}catch(_){}});
+plot.addEventListener('pointermove',function(e){if(!drag)return;if(!drag.moved&&Math.abs(e.clientX-drag.x)<6)return;drag.moved=true;
+  var k=nearest(e.clientX);if(k>=0&&k!==S.sel){S.sel=k;render(true)}});
+plot.addEventListener('pointerup',function(e){if(drag&&!drag.moved){var k=nearest(e.clientX);S.sel=drag.was===k?-1:k;render(true)}drag=null});
 plot.addEventListener('pointercancel',function(){drag=null});
 /* the scroll bar under the chart: drag the thumb (or tap the track) to move through the periods — mouse and finger */
 var sd=null;
