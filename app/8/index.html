@@ -12469,7 +12469,7 @@ function fit6(){var w=cur[2],h=cur[3];m.hidden=!!TG||real();
  if(real()){dev.style.width=dev.style.height='';send();return}
  dev.style.width=w+'px';dev.style.height=h+'px';dev.style.borderRadius=(cur[7]=='i'?(cur[4]>=47?48:8):26)+'px';
  var dp=window.devicePixelRatio||1,z=Math.min(1,(innerHeight-48)/(h+16),(innerWidth-32)/(w+16)),zm=Math.min(1,(innerHeight-12)/h,(innerWidth-24)/w),q=Math.floor(zm*dp*4+1e-6)/4/dp;if(q>=z*.93)z=q;Z=z;dev.style.left=dev.style.top='0px';dev.style.transform=z<1?'scale('+z+')':'';
- stage.style.width=w*z+'px';stage.style.height=h*z+'px';lab.style.setProperty('--top',Math.max(24,(innerHeight-h*z)/2)+'px');
+ stage.style.width=w*z+'px';stage.style.height=h*z+'px';var tp=Math.round(Math.max(6,(innerHeight-h*z)/2)*dp)/dp;lab.style.setProperty('--top',tp+'px');lab.style.paddingBottom=innerWidth>=1080?Math.min(32,tp)+'px':'';
  var rc=dev.getBoundingClientRect(),dx=Math.round(rc.left*dp)/dp-rc.left,dy=Math.round(rc.top*dp)/dp-rc.top;if(Math.abs(dx)+Math.abs(dy)>.01){dev.style.left=dx+'px';dev.style.top=dy+'px'}m.className='tgm '+cur[7];var sb=m.querySelector('.sb');sb.style.height=cur[4]+'px';sb.style.paddingTop=(cur[7]=='i'&&cur[4]>=47?10:0)+'px';
  [].forEach.call(m.querySelectorAll('.pl'),function(p){p.style.top=(cur[4]+(cur[5]-29)/2)+'px'});m.querySelector('.hb').style.display=cur[6]?'':'none';send()}
 var g=document.createElement('div');g.className='grp';g.innerHTML='<h2>اندازه‌ی گوشی (داخل تلگرام)</h2><div class="chips" id="devs">'+DEV.map(function(d,i){return '<button data-dev="'+i+'"'+(i?'':' class="on"')+'>'+d[1]+'</button>'}).join('')+'</div>';
