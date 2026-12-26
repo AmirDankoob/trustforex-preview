@@ -62,7 +62,7 @@ if(btn&&fields.length){btn.setAttribute('role','button');btn.addEventListener('c
   fields.forEach(function(f){f.inp.addEventListener('keydown',function(e){if(e.key==='Enter')submit(e)})})}
 /* OTP */
 var otp=$('.otp');
-if(otp){try{var em=sessionStorage.getItem('tfmail'),sb=$('.sub bdi');if(em&&sb)sb.textContent=em}catch(_){}
+if(otp){try{var em=sessionStorage.getItem('tfmail'),sb=$('.sub bdi');if(em&&sb)sb.textContent=em;if(sb){/* a long e-mail gets smaller, the layout never moves */var fe=function(){sb.style.removeProperty('font-size');sb.style.removeProperty('white-space');var s=parseFloat(getComputedStyle(sb).fontSize);while(sb.scrollWidth>sb.clientWidth+1&&s>12){s-=.5;sb.style.setProperty('font-size',s+'px','important')}if(sb.scrollWidth>sb.clientWidth+1)sb.style.whiteSpace='normal'};fe();addEventListener('resize',fe);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fe)}}catch(_){}
 var bx=$$('.bx',otp),inp=document.createElement('input');inp.inputMode='numeric';inp.autocomplete='one-time-code';inp.maxLength=6;otp.appendChild(inp);
   function draw(){var v=inp.value,foc=document.activeElement===inp;bx.forEach(function(b,i){b.textContent=v[i]||'';b.classList.remove('err','ok');b.classList.toggle('cur',foc&&i===Math.min(v.length,5)&&!(v.length===6&&i<5)&&!(v.length===6))});if(btn)btn.classList.toggle('dis',v.length<6)}
   inp.addEventListener('input',function(){inp.value=inp.value.replace(/[۰-۹]/g,function(d){return '۰۱۲۳۴۵۶۷۸۹'.indexOf(d)}).replace(/\D/g,'').slice(0,6);draw();if(inp.value.length===6)done()});
