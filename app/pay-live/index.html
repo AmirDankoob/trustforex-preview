@@ -18,18 +18,18 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;touch-action:manipulat
 (function () {
   var $ = function (i) { return document.getElementById(i) }, v = $('v'), f, at = 0, ready = 0;
   /* [name, what the app is told, the page under it] in the order of the list */
-  var G = [['نتیجه‌ی پرداخت', [['در حال بررسی', 'review'], ['پرداخت شد', 'review>confirmed'], ['پرداخت ناقص', 'review>incomplete'], ['پرداخت بیشتر', 'review>confirmed-overpaid'], ['زمان تمام شد', 'expired-unpaid'], ['زمان تمام شد، با برگشت', 'expired-refund'], ['کانال باز نشد', 'vip-failed']]],
+  var G = [['نتیجه‌ی پرداخت', [['در حال بررسی', 'review'], ['پرداخت شد', 'confirmed'], ['پرداخت ناقص', 'incomplete'], ['پرداخت بیشتر', 'confirmed-overpaid'], ['زمان تمام شد', 'expired-unpaid'], ['زمان تمام شد، با برگشت', 'expired-refund'], ['کانال باز نشد', 'vip-failed']]],
     ['خطاها', [['سفارش ساخته نشد', 'create-failed', 'checkout'], ['کد تخفیف اشتباه', 'code-error', 'checkout'], ['مبلغ آماده نشد', 'prepare-error', 'method'], ['ارزی در دسترس نیست', 'currency-empty', 'method']]]], S = [], B = [];
-  G.forEach(function (g) { var h = document.createElement('h2'), d = document.createElement('div'); h.textContent = g[0]; $('l').append(h, d); g[1].forEach(function (x) { var k = S.push(x) - 1, b = document.createElement('button'); b.textContent = x[0]; b.onclick = function () { menu(0); show(k) }; B.push(b); d.appendChild(b) }) });
+  G.forEach(function (g) { var h = document.createElement('h2'), d = document.createElement('div'); h.textContent = g[0]; $('l').append(h, d); g[1].forEach(function (x) { var k = S.push(x) - 1, b = document.createElement('button'); b.textContent = x[0]; b.onclick = function () { menu(0); show(k, k < at) }; B.push(b); d.appendChild(b) }) });
   function menu(o) { v.classList.toggle('o', !!o); $('n').setAttribute('aria-expanded', !!o) }
   function ck() { try { return f.contentDocument.querySelector('#device iframe[data-k="plans"]').contentDocument.getElementById('ckFrame').contentWindow } catch (e) { return null } }
-  function show(k) {
+  function show(k, back) {
     at = (k + S.length) % S.length; var x = S[at];
     $('n').querySelector('b').textContent = x[0]; $('n').querySelector('span').textContent = (at + 1) + '/' + S.length;
     B.forEach(function (b, i) { b.classList.toggle('on', i === at) }); history.replaceState(null, '', '#' + (at + 1));
-    var w = ready && ck(); if (w) w.postMessage({ tfgLive: x[1], base: x[2] || 'pay-address' }, '*') }
-  $('n').onclick = function () { menu(!v.classList.contains('o')) }; $('p').onclick = function () { menu(0); show(at - 1) }; $('x').onclick = function () { menu(0); show(at + 1) };
-  f = document.createElement('iframe'); f.title = 'صفحه‌ی پرداخت تراست‌فارکس'; f.src = '../?nostory'; $('f').insertBefore(f, $('l'));
+    var w = ready && ck(); if (w) w.postMessage({ tfgLive: x[1], base: x[2] || 'pay-address', back: !!back }, '*') }
+  $('n').onclick = function () { menu(!v.classList.contains('o')) }; $('p').onclick = function () { menu(0); show(at - 1, 1) }; $('x').onclick = function () { menu(0); show(at + 1) };
+  f = document.createElement('iframe'); f.title = 'صفحه‌ی پرداخت تراست‌فارکس'; f.src = '../55/?nostory'; $('f').insertBefore(f, $('l'));
   show((parseInt(location.hash.slice(1), 10) || 1) - 1);
   (function go() {
     var w = null; try { w = f.contentWindow; w = w.tfgNext && w.tfgPages && f.contentDocument.readyState === 'complete' ? w : null } catch (e) { w = null }
