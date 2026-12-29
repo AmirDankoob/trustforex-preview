@@ -10,6 +10,10 @@ html.tf-out.tf-all body>:not(header,.tfl),html.tf-out.tf-part :is(.form,.lform,.
 /* bars fill from left to right in both languages */
 .wr .trk i{left:0!important;right:auto!important}
 .lad .lbar{direction:ltr}.lad .lbar i{background:linear-gradient(-90deg,#3BC488,#16A36A)!important}
+/* no scroll bar is drawn anywhere; wheel, touch, keyboard and dragging work as before */
+*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}
+/* the market list shows all its rows at once */
+.dd9{max-height:372px!important}
 </style>
 <script>/* ==== loading page (motion "loading 17" of the app) ====
    TFLOAD.leave(ready,then)  covers this page; the bar runs until ready() is true, fills, then() changes the page

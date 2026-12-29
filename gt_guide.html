@@ -10,6 +10,10 @@ html.tf-out.tf-all body>:not(header,.tfl),html.tf-out.tf-part :is(.form,.lform,.
 /* bars fill from left to right in both languages */
 .wr .trk i{left:0!important;right:auto!important}
 .lad .lbar{direction:ltr}.lad .lbar i{background:linear-gradient(-90deg,#3BC488,#16A36A)!important}
+/* no scroll bar is drawn anywhere; wheel, touch, keyboard and dragging work as before */
+*{scrollbar-width:none!important}*::-webkit-scrollbar{display:none!important}
+/* the market list shows all its rows at once */
+.dd9{max-height:372px!important}
 </style>
 <script>/* ==== loading page (motion "loading 17" of the app) ====
    TFLOAD.leave(ready,then)  covers this page; the bar runs until ready() is true, fills, then() changes the page
@@ -431,7 +435,7 @@ function list(btn,get,set){
     var m=document.createElement('div');m.className='dd';m.setAttribute('role','listbox');m.setAttribute('aria-label',btn.getAttribute('aria-label')||'');
     m.innerHTML=g.items.map(function(h,i){return '<button type="button" role="option" data-i="'+i+'" aria-selected="'+(i===g.idx)+'"'+(i===g.idx?' class="on"':'')+'>'+h+CK+'</button>'}).join('');
     btn.after(m);btn.classList.add('open');btn.setAttribute('aria-expanded','true');opn={b:btn,m:m};
-    var r=btn.getBoundingClientRect(),c=btn.closest('.card').getBoundingClientRect(),w=Math.max(r.width,g.w||0),dn=innerHeight-r.bottom-20,up=r.top-80,h=Math.min(m.scrollHeight,328),rtl=getComputedStyle(btn).direction==='rtl';
+    var r=btn.getBoundingClientRect(),c=btn.closest('.card').getBoundingClientRect(),w=Math.max(r.width,g.w||0),dn=innerHeight-r.bottom-20,up=r.top-80,h=Math.min(m.scrollHeight,384),rtl=getComputedStyle(btn).direction==='rtl';
     m.style.width=w+'px';
     if(dn<Math.min(h,236)&&up>dn){m.classList.add('up');h=Math.min(h,up)}else h=Math.min(h,Math.max(dn,196));m.style.maxHeight=h+'px';
     var over=rtl?(c.left+8)-(r.right-w):(r.left+w)-(c.right-8);if(over>0)m.style.insetInlineStart=-over+'px';
