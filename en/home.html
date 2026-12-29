@@ -853,7 +853,7 @@ ready(()=>{const b=document.querySelector('.bmr2');if(!b)return;const grid=docum
     window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>{window.scrollTo({top:y,behavior:'instant'});requestAnimationFrame(()=>window.scrollTo({top:y,behavior:'instant'}))});if(++n>=2)b.style.visibility='hidden'},true)});
 
 /* 22:21: pages not built yet (About, English) — their links stay quiet instead of opening a missing page */
-ready(()=>{document.querySelectorAll('a[href="/about/"],a[href="/en/about/"]').forEach(a=>{a.title='Coming soon';a.addEventListener('click',e=>e.preventDefault())})});
+ready(()=>{document.querySelectorAll('a[href="/en/about/"],a[href="/en/about/"]').forEach(a=>{a.title='Coming soon';a.addEventListener('click',e=>e.preventDefault())})});
 
 /* 22:52 · tick bars (signals TP win-rate): every tick and gap = whole screen pixels, so all ticks look equal at any zoom */
 (()=>{const bars=document.querySelectorAll('.tk');if(!bars.length)return;
