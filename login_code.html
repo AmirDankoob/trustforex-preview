@@ -165,8 +165,11 @@ html[lang=fa] :is(.btn,.link,.lk1,.zlk17,.nav-top,.lang,.soc,.tg5 span,.feat li,
 .otp .bx.err{box-shadow:inset 0 0 0 1.5px #E5484D!important;color:#C8353A!important;background:#FDF2F2!important}
 .csp{flex:none;display:inline-block;width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:csp .8s linear infinite;margin-inline-end:10px;vertical-align:-4px}@keyframes csp{to{transform:rotate(1turn)}}
 .btn.bsy{cursor:default!important;pointer-events:none}
-@media (max-width:1199.98px){.cmsg{height:48px;line-height:48px;font-size:14px!important}.cmsg+.lgo{margin-top:0!important}}
-@media (min-width:1200px){.otp{margin-bottom:0!important}.cmsg{height:60px;line-height:60px;font-size:18px!important}.csp{width:22px;height:22px;margin:0}.cf a[href="#"]{color:#2A63DE;font-weight:600;text-decoration:none}}
+/* one measure for the whole system: e-mail, --g0, boxes, --g1, message line, --g2, button, --g3, resend. The message line is always there, so an error moves nothing */
+:root{--g0:24px;--g1:8px;--ml:20px;--g2:12px;--g3:16px}
+@media (max-width:1199.98px){.lform .otp{margin-top:var(--g0)}.lgo.dis span{text-shadow:none}.cmsg{height:calc(var(--g1) + var(--ml) + var(--g2));padding-top:var(--g1);box-sizing:border-box;line-height:var(--ml);font-size:14px!important}.cmsg+.lgo{margin-top:0!important}.lgo+.cf{margin-top:var(--g3)!important}}
+/* the desktop sheet is drawn at 75 %: the same distances on the screen */
+@media (min-width:1200px){.otp{margin-bottom:0!important}.cmsg{height:calc((var(--g1) + var(--ml) + var(--g2))/.75);padding-top:calc(var(--g1)/.75);box-sizing:border-box;line-height:calc(var(--ml)/.75);font-size:18px!important}.btn.full+.cf{margin-top:calc(var(--g3)/.75)!important}.csp{width:22px;height:22px;margin:0}.cf a[href="#"]{color:#2A63DE;font-weight:600;text-decoration:none}}
 </style>
 <script>/* ==== کد تأیید ایمیل: یک ساختار ثابت برای همه‌ی سیستم ====
    Server answers for a code:  ok · wrong · expired · old        (rules and table: راهنمای برنامه‌نویس.md)
