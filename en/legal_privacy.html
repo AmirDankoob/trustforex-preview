@@ -21,10 +21,14 @@ try{prev=sessionStorage.getItem('tfprev')||'';sessionStorage.setItem('tfprev',lo
 function way(u){return GR.some(function(r){return r.test(location.pathname)&&r.test(u)})?'tf-part':'tf-all'}
 function rest(){root.classList.remove('tf-in','tf-out','tf-part','tf-all')}
 if(ON){root.classList.add('tf-in',way(prev));addEventListener('load',function(){setTimeout(function(){if(!root.classList.contains('tf-out'))rest()},420)})}
-addEventListener('pageshow',function(e){if(e.persisted){rest();try{sessionStorage.setItem('tfprev',location.pathname)}catch(_){}}});
+addEventListener('pageshow',function(e){if(e.persisted){going='';rest();try{sessionStorage.setItem('tfprev',location.pathname)}catch(_){}}});
 /* the only way a script changes the page */
 window.TFnav=function(u){if(!ON){location.href=u;return}
-  rest();root.classList.add('tf-out',way(u));setTimeout(function(){location.href=u},180);setTimeout(rest,5000)};
+  if(going===u)return;going=u;
+  /* on a slow line the old page stays in sight until the next one has arrived, so there is never an empty screen */
+  var out=0,go=function(){if(out++||going!==u)return;rest();root.classList.add('tf-out',way(u));setTimeout(function(){location.href=u},180);setTimeout(function(){going='';rest()},5000)};
+  if(!WEB||!window.fetch)return go();
+  fetch(u.split('#')[0],{priority:'high'}).then(function(r){return r.arrayBuffer()}).then(go,go);setTimeout(go,4000)};var going='';
 function page(a){var h=a&&a.getAttribute('href');if(!h||h[0]==='#'||a.target==='_blank'||a.hasAttribute('download'))return '';
   var u=new URL(a.href,d.baseURI);if(u.protocol!==P||u.host!==location.host||!/\.html$/.test(u.pathname)||u.pathname===location.pathname)return '';return u.href}
 addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!ON)return;
