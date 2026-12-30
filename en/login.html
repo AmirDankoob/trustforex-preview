@@ -115,7 +115,7 @@ function page(a){var h=a&&a.getAttribute('href');if(!h||h[0]==='#'||a.target==='
   var u=new URL(a.href,d.baseURI);if(u.protocol!==P||u.host!==location.host||!/\.html$/.test(u.pathname)||u.pathname===location.pathname)return '';return u.href}
 addEventListener('click',function(e){if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||!ON)return;
   var u=page(e.target.closest&&e.target.closest('a[href]'));if(u){e.preventDefault();TFnav(u)}});
-/* NOPAGE: addresses like /about/ have no file yet: in the sample copies the link stays where it is instead of an error page */
+/* NOPAGE: an address like /blog/page/2/ has no file yet: in the sample copies the link stays where it is instead of an error page */
 if(!WEB||/github\.io$/.test(location.host))addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href^="/"]');if(a)e.preventDefault()},true);
 /* the next page is fetched before it is asked for: on the first touch or hover, and for the links that are in sight */
 if(WEB&&!(navigator.connection&&navigator.connection.saveData)){var got={},n=0;
